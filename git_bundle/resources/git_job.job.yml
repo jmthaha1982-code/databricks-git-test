@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    git_job:
+      name: git_job
+      queue:
+        enabled: true
+      tasks:
+        - task_key: run_sales_etl
+          notebook_task:
+            notebook_path: ../sales_etl.ipynb
