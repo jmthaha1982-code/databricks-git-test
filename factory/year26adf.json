@@ -1,0 +1,16 @@
+{
+	"name": "year26adf",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "4037fc8b-682f-44e2-ab1f-f0e2332281f0",
+		"tenantId": "6fd7e8f9-355c-4f78-b812-9c3a16392ffa"
+	}
+}
