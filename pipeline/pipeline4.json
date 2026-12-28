@@ -1,0 +1,27 @@
+{
+	"name": "pipeline4",
+	"properties": {
+		"activities": [
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "debug_msg",
+					"value": "hi"
+				}
+			}
+		],
+		"variables": {
+			"debug_msg": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
