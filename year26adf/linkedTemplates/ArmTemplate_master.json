@@ -143,24 +143,6 @@
 					},
 					"ls_adf_storage_properties_typeProperties_url": {
 						"value": "[parameters('ls_adf_storage_properties_typeProperties_url')]"
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "year26adf_ArmTemplate_1",
-			"type": "Microsoft.Resources/deployments",
-			"apiVersion": "2024-03-01",
-			"properties": {
-				"mode": "incremental",
-				"templateLink": {
-					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
-					"contentVersion": "1.0.0.0"
-				},
-				"parameters": {
-					"factoryName": {
-						"value": "[parameters('factoryName')]"
 					},
 					"pipeline5_trigger_properties_pipeline5_parameters_pcontainer": {
 						"value": "[parameters('pipeline5_trigger_properties_pipeline5_parameters_pcontainer')]"
@@ -173,9 +155,7 @@
 					}
 				}
 			},
-			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'year26adf_ArmTemplate_0')]"
-			]
+			"dependsOn": []
 		}
 	]
 }
