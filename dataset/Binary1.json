@@ -1,0 +1,39 @@
+{
+	"name": "Binary1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adf_storage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"pcontainer": {
+				"type": "string"
+			},
+			"pfolder": {
+				"type": "string"
+			},
+			"pfilename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().pfilename",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().pfolder",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().pcontainer",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}
