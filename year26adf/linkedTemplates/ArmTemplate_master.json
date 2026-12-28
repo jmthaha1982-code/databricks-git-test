@@ -63,6 +63,18 @@
 			"type": "string",
 			"defaultValue": "https://year2026sa.dfs.core.windows.net/"
 		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pcontainer": {
+			"type": "string",
+			"defaultValue": "bronze"
+		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pfoldername": {
+			"type": "string",
+			"defaultValue": "raw\\2025\\01"
+		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
+			"type": "string",
+			"defaultValue": "cust1.csv"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -135,6 +147,35 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "year26adf_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"pipeline5_trigger_properties_pipeline5_parameters_pcontainer": {
+						"value": "[parameters('pipeline5_trigger_properties_pipeline5_parameters_pcontainer')]"
+					},
+					"pipeline5_trigger_properties_pipeline5_parameters_pfoldername": {
+						"value": "[parameters('pipeline5_trigger_properties_pipeline5_parameters_pfoldername')]"
+					},
+					"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
+						"value": "[parameters('pipeline5_trigger_properties_pipeline5_parameters_pfilename')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'year26adf_ArmTemplate_0')]"
+			]
 		}
 	]
 }

@@ -47,6 +47,15 @@
 		"ls_adf_storage_properties_typeProperties_url": {
 			"value": "https://year2026sa.dfs.core.windows.net/"
 		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pcontainer": {
+			"value": "bronze"
+		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pfoldername": {
+			"value": "raw\\2025\\01"
+		},
+		"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
+			"value": "cust1.csv"
+		},
 		"containerUri": {
 			"value": ""
 		},
