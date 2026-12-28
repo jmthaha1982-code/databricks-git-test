@@ -1,0 +1,31 @@
+{
+	"name": "pipeline5_trigger",
+	"properties": {
+		"description": "pipeline5_trigger",
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pipeline5",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"pcontainer": "bronze",
+					"pfoldername": "raw\\2025\\01",
+					"pfilename": "cust1.csv"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 15,
+				"startTime": "2026-12-29T23:45:00",
+				"endTime": "2026-12-30T23:55:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
