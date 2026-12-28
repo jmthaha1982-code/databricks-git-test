@@ -27,6 +27,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'adlsaccess'"
 		},
+		"ls_adf_storage_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adf_storage'"
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://year2026sa.dfs.core.windows.net/"
@@ -52,6 +56,10 @@
 			"defaultValue": "adf_sql_user"
 		},
 		"adlsaccess_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://year2026sa.dfs.core.windows.net/"
+		},
+		"ls_adf_storage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://year2026sa.dfs.core.windows.net/"
 		},
@@ -97,6 +105,9 @@
 					"adlsaccess_accountKey": {
 						"value": "[parameters('adlsaccess_accountKey')]"
 					},
+					"ls_adf_storage_accountKey": {
+						"value": "[parameters('ls_adf_storage_accountKey')]"
+					},
 					"AzureDataLakeStorage1_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
 					},
@@ -117,6 +128,9 @@
 					},
 					"adlsaccess_properties_typeProperties_url": {
 						"value": "[parameters('adlsaccess_properties_typeProperties_url')]"
+					},
+					"ls_adf_storage_properties_typeProperties_url": {
+						"value": "[parameters('ls_adf_storage_properties_typeProperties_url')]"
 					}
 				}
 			},

@@ -20,6 +20,9 @@
 		"adlsaccess_accountKey": {
 			"value": ""
 		},
+		"ls_adf_storage_accountKey": {
+			"value": ""
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"value": "https://year2026sa.dfs.core.windows.net/"
 		},
@@ -39,6 +42,9 @@
 			"value": "adf_sql_user"
 		},
 		"adlsaccess_properties_typeProperties_url": {
+			"value": "https://year2026sa.dfs.core.windows.net/"
+		},
+		"ls_adf_storage_properties_typeProperties_url": {
 			"value": "https://year2026sa.dfs.core.windows.net/"
 		}
 	}
