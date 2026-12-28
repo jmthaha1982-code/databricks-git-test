@@ -3,7 +3,7 @@
 	"properties": {
 		"description": "pipeline5_trigger",
 		"annotations": [],
-		"runtimeState": "Started",
+		"runtimeState": "Stopped",
 		"pipelines": [
 			{
 				"pipelineReference": {
