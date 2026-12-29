@@ -1,0 +1,30 @@
+{
+	"name": "testing_prd",
+	"properties": {
+		"description": "testing_deployement",
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "testing_prod_deployement",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"pcontainer": "bronze",
+					"pfolder": "raw\\2025\\01",
+					"pfilename": "cust1.csv"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 15,
+				"startTime": "2026-12-28T11:00:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
