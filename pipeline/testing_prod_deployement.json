@@ -1,0 +1,47 @@
+{
+	"name": "testing_prod_deployement",
+	"properties": {
+		"activities": [
+			{
+				"name": "Validation1",
+				"type": "Validation",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "Binary1",
+						"type": "DatasetReference",
+						"parameters": {
+							"pcontainer": {
+								"value": "@pipeline().parameters.pcontainer",
+								"type": "Expression"
+							},
+							"pfolder": {
+								"value": "@pipeline().parameters.pfolder",
+								"type": "Expression"
+							},
+							"pfilename": {
+								"value": "@pipeline().parameters.pfilename",
+								"type": "Expression"
+							}
+						}
+					},
+					"timeout": "0.12:00:00",
+					"sleep": 10
+				}
+			}
+		],
+		"parameters": {
+			"pcontainer": {
+				"type": "string"
+			},
+			"pfolder": {
+				"type": "string"
+			},
+			"pfilename": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}
