@@ -75,6 +75,18 @@
 			"type": "string",
 			"defaultValue": "cust1.csv"
 		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pcontainer": {
+			"type": "string",
+			"defaultValue": "bronze"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfolder": {
+			"type": "string",
+			"defaultValue": "raw\\2025\\01"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfilename": {
+			"type": "string",
+			"defaultValue": "cust1.csv"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -152,6 +164,15 @@
 					},
 					"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
 						"value": "[parameters('pipeline5_trigger_properties_pipeline5_parameters_pfilename')]"
+					},
+					"testing_prd_properties_testing_prod_deployement_parameters_pcontainer": {
+						"value": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pcontainer')]"
+					},
+					"testing_prd_properties_testing_prod_deployement_parameters_pfolder": {
+						"value": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pfolder')]"
+					},
+					"testing_prd_properties_testing_prod_deployement_parameters_pfilename": {
+						"value": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pfilename')]"
 					}
 				}
 			},

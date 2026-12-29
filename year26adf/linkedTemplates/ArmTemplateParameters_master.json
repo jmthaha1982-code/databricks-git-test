@@ -56,6 +56,15 @@
 		"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
 			"value": "cust1.csv"
 		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pcontainer": {
+			"value": "bronze"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfolder": {
+			"value": "raw\\2025\\01"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfilename": {
+			"value": "cust1.csv"
+		},
 		"containerUri": {
 			"value": ""
 		},

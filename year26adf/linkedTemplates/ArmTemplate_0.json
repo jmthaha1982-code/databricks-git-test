@@ -74,6 +74,18 @@
 		"pipeline5_trigger_properties_pipeline5_parameters_pfilename": {
 			"type": "string",
 			"defaultValue": "cust1.csv"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pcontainer": {
+			"type": "string",
+			"defaultValue": "bronze"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfolder": {
+			"type": "string",
+			"defaultValue": "raw\\2025\\01"
+		},
+		"testing_prd_properties_testing_prod_deployement_parameters_pfilename": {
+			"type": "string",
+			"defaultValue": "cust1.csv"
 		}
 	},
 	"variables": {
@@ -775,6 +787,61 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/testing_prod_deployement')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Validation1",
+						"type": "Validation",
+						"dependsOn": [],
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "Binary1",
+								"type": "DatasetReference",
+								"parameters": {
+									"pcontainer": {
+										"value": "@pipeline().parameters.pcontainer",
+										"type": "Expression"
+									},
+									"pfolder": {
+										"value": "@pipeline().parameters.pfolder",
+										"type": "Expression"
+									},
+									"pfilename": {
+										"value": "@pipeline().parameters.pfilename",
+										"type": "Expression"
+									}
+								}
+							},
+							"timeout": "0.12:00:00",
+							"sleep": 10
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"pcontainer": {
+						"type": "string"
+					},
+					"pfolder": {
+						"type": "string"
+					},
+					"pfilename": {
+						"type": "string"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/Binary1')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/dataflow1')]",
 			"type": "Microsoft.DataFactory/factories/dataflows",
 			"apiVersion": "2018-06-01",
@@ -853,6 +920,41 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/pipeline5')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/testing_prd')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "testing_deployement",
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "testing_prod_deployement",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"pcontainer": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pcontainer')]",
+							"pfolder": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pfolder')]",
+							"pfilename": "[parameters('testing_prd_properties_testing_prod_deployement_parameters_pfilename')]"
+						}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Minute",
+						"interval": 15,
+						"startTime": "2026-12-28T11:00:00",
+						"timeZone": "India Standard Time"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/testing_prod_deployement')]"
 			]
 		}
 	]
